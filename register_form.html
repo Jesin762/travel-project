@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register page</title>
+    <link rel="stylesheet" href="register_form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .error{
+            color:red;
+            font-size:12px;
+            margin-top: 3px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop playsinline preload="auto" class="bg-video">
+        <source src="videos/registerbackground.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="all">
+        <form name="register_page" onsubmit="return validate()">
+            <div>
+                <h2>REGISTER</h2>
+            </div>
+            
+            <div class="input_area">
+                <input type="text" name="name" id="fname" placeholder="Fullname">
+                <span id="fnameError" class="error"></span>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input_area">
+                <input type="email" name="mail" id="email" placeholder="Email">
+                <span id="emailError" class="error"></span>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div class="input_area">
+                <input type="password" name="pass" id="password" placeholder="Password">
+                <span id="passwordError" class="error"></span>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div class="input_area">
+                <label for="dob"><b>DOB</b></label>
+                <input type="date" name="dob" id="dob">
+                <span id="dobError" class="error"></span>
+            </div>
+
+            <div class="gender_input">
+                <label><b>Gender -</b></label><br>
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <span id="genderError" class="error"></span>
+            </div><br>
+
+            <button class="register_button" type="submit">REGISTER</button><br>
+            <p><b>Already have an account?</b>
+                <a href="login_form.html">Login</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        function validate(){
+            let isValid = true;
+
+            document.getElementById("fnameError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passwordError").innerText = "";
+            document.getElementById("dobError").innerText = "";
+            document.getElementById("genderError").innerText = "";
+
+            let fullname = document.getElementById("fname").value.trim();
+            let mail = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let dob = document.getElementById("dob").value;
+            let gender = document.forms["register_page"]["gender"].value;
+
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (fullname === "") {
+                document.getElementById("fnameError").innerText = "Fullname is required";
+                isValid = false;
+            }
+
+            if (!emailRegex.test(mail)) {
+                document.getElementById("emailError").innerText = "Enter a valid email ";
+                isValid = false;
+            }
+
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+                isValid = false;
+            }
+
+            if (dob === "") {
+                document.getElementById("dobError").innerText = "Please select your Date of Birth";
+                isValid = false;
+            }
+
+            if (!gender) {
+                document.getElementById("genderError").innerText = "Please select your gender";
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html>
